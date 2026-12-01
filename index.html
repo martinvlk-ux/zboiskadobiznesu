@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z Boiska do Biznesu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --o:#ff5a1f; --o2:#ff8a3d;
+    --g900:#1c1d21; --g800:#26272c; --g700:#33343a; --g500:#8e8e95; --g300:#c7c7cc;
+    --l100:#f3f3f5; --ink:#1d1d1f; --muted:#6e6e73;
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --r:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--l100);-webkit-font-smoothing:antialiased;line-height:1.4;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:130px 0;position:relative}
+  .center{text-align:center}
+  .gray{background:var(--g800);color:#f5f5f7}
+  .dark{background:var(--g900);color:#f5f5f7}
+  .light{background:var(--l100)}
+  .white{background:#fff}
+  .eyebrow{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:18px}
+  h1,h2,h3{letter-spacing:-0.03em;line-height:1.03}
+  h1{font-size:clamp(44px,6vw,84px);font-weight:800}
+  h2{font-size:clamp(36px,6vw,70px);font-weight:800}
+  .lead{font-size:clamp(19px,2.2vw,23px);font-weight:500;line-height:1.4;color:var(--muted);max-width:680px}
+  .gray .lead,.dark .lead{color:var(--g300)}
+  .center .lead{margin-left:auto;margin-right:auto}
+  h2 + .lead{margin-top:22px}
+  .o{color:var(--o)}
+  .grad{background:linear-gradient(90deg,var(--o),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#fff;font-weight:700;font-size:18px;padding:17px 32px;border-radius:980px;transition:transform .2s, box-shadow .2s;box-shadow:0 10px 40px -10px rgba(255,90,31,.7)}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 50px -10px rgba(255,90,31,.9)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(4px)}
+  .small{font-size:14px;color:var(--g500);margin-top:14px}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s}
+  nav.solid{background:rgba(38,39,44,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;color:#f5f5f7}
+  nav .brand{font-weight:800;font-size:16px;letter-spacing:-.01em}
+  nav .brand span{color:var(--o)}
+  nav .menu{display:flex;gap:28px;font-size:14px;color:var(--g300)}
+  nav .menu a:hover{color:#fff}
+  nav .btn{font-size:14px;padding:9px 18px;box-shadow:none}
+  @media(max-width:820px){nav .menu{display:none}}
+
+  /* miejsca na zdjęcia */
+  .ph{position:relative;border-radius:var(--r);overflow:hidden;background:repeating-linear-gradient(135deg,#e6e6ea 0 14px,#ececf0 14px 28px);display:flex;align-items:center;justify-content:center;color:#8e8e95;font-weight:600;font-size:15px;text-align:center;padding:20px}
+  .ph.dk{background:repeating-linear-gradient(135deg,#2e2f35 0 14px,#33343a 14px 28px);color:#7c7c84}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph .cap{position:absolute;z-index:1;left:16px;bottom:16px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:7px 12px;border-radius:980px}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;background:radial-gradient(1200px 700px at 85% 20%,rgba(255,90,31,.25),transparent 60%),radial-gradient(900px 600px at 0% 100%,rgba(255,138,61,.1),transparent 60%),var(--g800);color:#f5f5f7;padding:120px 0 90px;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero .lead{margin-top:26px;color:var(--g300)}
+  .hero .ctas{margin-top:38px}
+  .hero .ph{aspect-ratio:4/5;border-radius:36px}
+  .hero .tag{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(28,29,33,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:14px 18px;font-size:14px;color:var(--g300);text-align:left;font-weight:500}
+  .hero .tag b{display:block;color:#fff;font-size:16px}
+  .scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--g500);text-transform:uppercase}
+  @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .ph{max-width:440px;width:100%;margin:0 auto}}
+
+  /* DLA KOGO */
+  .who{background:var(--l100);padding:110px 0}
+  .who .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;text-align:left}
+  .who .c{background:#fff;border-radius:var(--r);padding:34px 30px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .who .c .n{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:12px}
+  .who .c h3{font-size:26px;font-weight:800}
+  .who .c p{margin-top:10px;font-size:17px;color:var(--muted);line-height:1.45}
+  .who .note{margin-top:34px;font-size:17px;color:var(--muted)}
+  .who .note b{color:var(--ink)}
+  @media(max-width:860px){.who .cards{grid-template-columns:1fr}}
+  .wa{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35)}
+  .wa:hover{border-color:#fff}
+  .btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+  .final .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* DLACZEGO */
+  .why{background:var(--g900);color:#f5f5f7}
+  .why .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start;margin-top:64px}
+  .vid{position:sticky;top:96px;aspect-ratio:9/14;border-radius:32px;overflow:hidden;background:var(--g700);cursor:pointer;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+  .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+  .vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,20,24,.85))}
+  .vid .play{position:absolute;z-index:2;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--o);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:pulse 2.4s infinite}
+  .vid .play:before{content:"";margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}70%{box-shadow:0 0 0 26px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+  .vid .vcap{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;font-size:15px;color:var(--g300)}
+  .vid .vcap b{display:block;color:#fff;font-size:20px;letter-spacing:-.01em;margin-bottom:2px}
+  .vid.on .play,.vid.on:after,.vid.on .vcap{display:none}
+  .tl{position:relative;padding-left:44px}
+  .tl .rail{position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--g700)}
+  .tl .fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;background:linear-gradient(180deg,var(--o2),var(--o))}
+  .st{position:relative;padding-bottom:64px;opacity:.28;transition:opacity .8s}
+  .st.in{opacity:1}
+  .st:before{content:"";position:absolute;left:-44px;top:6px;width:21px;height:21px;border-radius:50%;background:var(--g900);border:3px solid var(--g700);transition:border-color .6s, background .6s}
+  .st.in:before{border-color:var(--o);background:var(--o)}
+  .st .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:10px}
+  .st h3{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+  .st p{margin-top:12px;font-size:19px;line-height:1.45;color:var(--g300);max-width:520px}
+  .vs{margin-top:20px;display:grid;gap:14px;max-width:560px}
+  .vs .vr{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:16px;font-size:15px;color:var(--g300)}
+  .vs .pb{height:46px;border-radius:14px;display:flex;align-items:center;padding:0 16px;font-weight:700;color:#fff;font-size:16px;white-space:nowrap;width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+  .vs .me .pb{background:var(--g700)}
+  .vs .you .pb{background:linear-gradient(90deg,var(--o),var(--o2))}
+  .st.in .vs .me .pb{width:100%}
+  .st.in .vs .you .pb{width:34%;transition-delay:.6s}
+  .mission{margin-top:24px;padding:44px;border-radius:var(--r);background:var(--g800);text-align:center}
+  .mission .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:14px}
+  .mission p{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  @media(max-width:900px){.why .grid{grid-template-columns:1fr;gap:56px}.vid{position:relative;top:0;max-width:380px;width:100%;margin:0 auto}.mission{padding:32px 22px}}
+
+  .why .pics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .why .pics .ph{aspect-ratio:4/3}
+  @media(max-width:760px){.why .pics{grid-template-columns:1fr}}
+  .share{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
+  .share p{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin-bottom:18px}
+
+
+  .pill{cursor:pointer;transition:transform .2s, background .3s, color .3s;position:relative}
+  .pill:hover{transform:translateY(-3px)}
+  .pill.ai{background:var(--l100);color:inherit}
+  .pill.ai .num{color:var(--o)} .pill.ai p{color:var(--muted)}
+  .pill.on{background:linear-gradient(160deg,var(--o),#ff7a35);color:#fff}
+  .pill.on .num,.pill.on p,.pill.on .more{color:#fff}
+  .pill h3 small{display:block;font-size:56px;letter-spacing:-.05em;line-height:1;margin-bottom:6px;color:var(--o)}
+  .pill.on h3 small{color:#fff}
+  .pill .more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--o);font-size:14px;font-weight:700;color:var(--o);transition:background .2s,color .2s}
+  .pill:hover .more{background:var(--o);color:#fff}
+  .pill .more:after{content:"+";font-size:18px;line-height:1}
+  .pill.on .more{border-color:#fff;background:rgba(255,255,255,.18)}
+  .pill.on .more:after{content:"↓";font-size:15px}
+  .pill .plus-ic{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1;transition:transform .3s}
+  .pill.on .plus-ic{background:#fff;color:var(--o);transform:rotate(45deg)}
+  .pills-hint .pill:not(.on) .plus-ic{animation:pls 1.8s ease-in-out infinite}
+  @keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(255,90,31,.5)}50%{box-shadow:0 0 0 10px rgba(255,90,31,0)}}
+  .pill.on:after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#ff7a35}
+  .pdet{margin-top:16px;background:var(--g900);color:#f5f5f7;border-radius:var(--r);padding:48px;text-align:left}
+  .pdet .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+  .pdet h3{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-top:10px}
+  .pdet .ld{font-size:19px;color:var(--g300);margin-top:14px;max-width:720px;line-height:1.45}
+  .pdet ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin-top:30px}
+  .pdet li{position:relative;padding-left:30px;font-size:17px;line-height:1.4}
+  .pdet li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:3px solid var(--o)}
+  .pdet .ft{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-weight:700;font-size:18px}
+  .pdet .ft span{color:var(--o)}
+  .pdet.sw{animation:sw .45s ease}
+  @keyframes sw{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){.pdet{padding:30px 22px}.pdet ul{grid-template-columns:1fr}}
+
+  .who .cards.c4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.who .cards.c4{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.who .cards.c4{grid-template-columns:1fr}}
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;text-align:left}
+  .how .c{background:var(--g700);border-radius:var(--r);padding:32px 28px}
+  .how .c .n{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:12px}
+  .how .c h3{font-size:24px;font-weight:800;color:#f5f5f7}
+  .how .c p{margin-top:10px;font-size:17px;color:var(--g300);line-height:1.45}
+  .howend{max-width:760px;margin:44px auto 0;font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.35}
+  .howt{margin-top:72px;font-size:clamp(22px,2.4vw,28px);font-weight:800}
+  @media(max-width:1000px){.how{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.how{grid-template-columns:1fr}}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:52px 0 12px}
+  .nums div{background:var(--l100);border-radius:var(--r);padding:28px 20px}
+  .nums b{display:block;font-size:clamp(36px,4vw,52px);font-weight:800;color:var(--o);letter-spacing:-.02em}
+  .nums span{display:block;margin-top:6px;font-size:16px;color:var(--muted);line-height:1.4}
+  @media(max-width:860px){.nums{grid-template-columns:1fr 1fr}}
+  .offs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;text-align:left}
+  .off{background:#fff;border-radius:var(--r);padding:32px 26px;display:flex;flex-direction:column}
+  .off.top{background:var(--g900);color:#f5f5f7;box-shadow:0 0 0 2px var(--o)}
+  .off .n{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:12px}
+  .off h3{font-size:26px;font-weight:800}
+  .off p{margin-top:10px;font-size:16px;color:var(--muted);line-height:1.45}
+  .off.top p{color:var(--g300)}
+  .off ul{list-style:none;margin-top:auto;padding-top:18px}
+  .off li{font-size:15px;font-weight:600;padding:6px 0 6px 22px;position:relative}
+  .off li:before{content:"✓";position:absolute;left:0;color:var(--o)}
+  @media(max-width:1000px){.offs{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.offs{grid-template-columns:1fr}}
+  .off .pr{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.08)}
+  .off.top .pr{border-top-color:rgba(255,255,255,.14)}
+  .off .pr s{display:block;font-size:15px;color:var(--muted)}
+  .off .pr b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--o)}
+  .off .pr span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .off.top .pr span,.off.top .pr s{color:var(--g300)}
+  .off .pr table{width:100%;margin-top:10px;font-size:14px;border-collapse:collapse}
+  .off .pr td{padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}
+  .off .pr td:last-child{text-align:right;font-weight:700}
+  .inj{background:var(--g800);color:#f5f5f7}
+  .duo2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
+  .ic{background:var(--g700);border-radius:var(--r);padding:40px 36px;position:relative;overflow:hidden}
+  .ic.or{background:linear-gradient(160deg,rgba(255,90,31,.22),rgba(255,90,31,.06)),var(--g700);box-shadow:inset 0 0 0 1px rgba(255,90,31,.35)}
+  .ic img{width:96px;height:auto;display:block;margin-bottom:18px}
+  .ic .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+  .ic h3{font-size:clamp(26px,2.8vw,34px);font-weight:800;margin-top:8px}
+  .ic p{margin-top:12px;font-size:18px;color:var(--g300);line-height:1.45}
+  @media(max-width:760px){.duo2{grid-template-columns:1fr}.ic{padding:30px 24px}}
+
+  /* PYTANIE */
+  .q .lines{max-width:960px}
+  .q .ln{font-size:clamp(28px,4.2vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:#45464d;transition:color .7s}
+  .q .ln.in{color:#f5f5f7}
+  .q .ln + .ln{margin-top:16px}
+  .q .punch{margin-top:64px;font-size:clamp(28px,4.2vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+
+  /* HISTORIA */
+  .story .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
+  .story .ph{aspect-ratio:4/3}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .card{background:#fff;border-radius:var(--r);padding:40px}
+  .card .k{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g500)}
+  .card .v{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;margin-top:10px;line-height:1.12}
+  .card.or{background:var(--o);color:#fff}
+  .card.or .k{color:rgba(255,255,255,.8)}
+  @media(max-width:760px){.story .grid,.two{grid-template-columns:1fr}}
+
+  /* PRZEŁOŻENIE */
+  .map{margin-top:64px;border-radius:36px;overflow:hidden;display:grid;grid-template-columns:1fr 60px 1fr;background:var(--g700);text-align:left}
+  .map > div{padding:22px 30px;border-top:1px solid rgba(255,255,255,.07);font-size:19px;display:flex;align-items:center}
+  .map .h{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-top:0;padding-top:28px;color:var(--g500)}
+  .map .h.r,.map .r{background:rgba(255,90,31,.1)}
+  .map .h.r{color:var(--o)}
+  .map .l{color:#f5f5f7;font-weight:600}
+  .map .r{color:#fff;font-weight:700}
+  .map .ar{justify-content:center;color:var(--o);font-weight:800;padding:0}
+  @media(max-width:700px){.map{grid-template-columns:1fr 30px 1fr}.map > div{padding:16px 14px;font-size:15px}}
+
+  /* FILARY */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px;text-align:left}
+  .pill{background:var(--l100);border-radius:var(--r);padding:32px 28px 30px;display:flex;flex-direction:column;min-height:320px}
+  .pill .num{font-size:15px;font-weight:800;color:var(--o);margin-bottom:auto}
+  .pill h3{font-size:28px;font-weight:800;margin-top:40px}
+  .pill p{color:var(--muted);font-size:16px;margin-top:10px}
+  .pill.ai{background:linear-gradient(160deg,var(--o),#ff7a35);color:#fff}
+  .pill.ai .num,.pill.ai p{color:#fff}
+  .pill.ai h3 small{display:block;font-size:56px;letter-spacing:-.05em;line-height:1;margin-bottom:6px}
+  .plus{font-size:clamp(26px,3.8vw,42px);font-weight:800;letter-spacing:-.03em;margin-top:56px;line-height:1.15}
+  @media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.pillars{grid-template-columns:1fr}.pill{min-height:0}}
+
+  /* DROGI */
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;text-align:left}
+  .path{background:var(--g700);border-radius:var(--r);padding:40px 34px;display:flex;flex-direction:column}
+  .path .n{font-size:64px;font-weight:900;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--o);line-height:1}
+  .path h3{font-size:32px;font-weight:800;margin:24px 0 12px}
+  .path p{color:var(--g300);font-size:17px}
+  .path.hl{background:linear-gradient(160deg,#3a2a22,var(--g700));box-shadow:inset 0 0 0 2px rgba(255,90,31,.5)}
+  .honest{margin:56px auto 0;max-width:720px;font-size:22px;font-weight:700;line-height:1.35}
+  .honest span{color:var(--g500);font-weight:500}
+  @media(max-width:760px){.paths{grid-template-columns:1fr}}
+
+  /* 6 TYGODNI */
+  .wtabs{display:flex;gap:8px;justify-content:center;margin-top:56px;flex-wrap:wrap}
+  .wtab{background:var(--g700);color:var(--g300);border:0;font:inherit;font-weight:700;font-size:15px;padding:12px 20px;border-radius:980px;cursor:pointer;transition:all .25s}
+  .wtab:hover{color:#fff}
+  .wtab.on{background:var(--o);color:#fff}
+  .bar{height:6px;border-radius:6px;background:var(--g700);max-width:720px;margin:28px auto 0;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--o2));width:16.66%;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .wpanel{max-width:820px;margin:40px auto 0;background:var(--g800);border-radius:36px;padding:52px 48px;text-align:left;min-height:340px}
+  .wpanel .wn{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+  .wpanel h3{font-size:clamp(32px,4vw,48px);font-weight:800;margin:10px 0 22px}
+  .wpanel ul{list-style:none;display:grid;gap:12px}
+  .wpanel li{font-size:19px;color:var(--g300);padding-left:30px;position:relative}
+  .wpanel li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;border:3px solid var(--o)}
+  .wpanel .out{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-weight:700;font-size:19px}
+  .wpanel .out span{color:var(--o)}
+  @media(max-width:600px){.wpanel{padding:36px 26px}}
+
+  /* CECHY */
+  .traits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px;text-align:left}
+  .trait{background:#fff;border-radius:22px;padding:26px 26px 28px;display:flex;gap:16px;align-items:flex-start}
+  .trait .chk{flex:none;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .trait b{display:block;font-size:19px;letter-spacing:-.01em}
+  .trait span{color:var(--muted);font-size:15px}
+  .gate{margin-top:56px;display:inline-flex;flex-direction:column;align-items:center}
+  @media(max-width:860px){.traits{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.traits{grid-template-columns:1fr}}
+
+  /* ZESPÓŁ */
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:64px;text-align:left}
+  .person{background:#fff;border-radius:36px;overflow:hidden}
+  .person .shot{padding:34px 34px 0;background:linear-gradient(to bottom,var(--l100),#fff)}
+  .person .shot img{display:block;width:78%;margin:0 auto;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}
+  .person .cut{position:relative;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(circle at 50% 60%,rgba(255,90,31,.45),transparent 60%),linear-gradient(170deg,var(--g700),var(--g900))}
+  .person .cut img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%;width:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+
+  .hero .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.12);max-width:600px}
+  .hero .facts div{padding:18px 18px 0 0}
+  .hero .facts div + div{padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+  .hero .facts b{display:block;color:#fff;font-size:18px;letter-spacing:-.01em}
+  .hero .facts span{display:block;color:var(--g500);font-size:13px;margin-top:4px;line-height:1.35}
+  @media(max-width:520px){.hero .facts{grid-template-columns:1fr}.hero .facts div + div{padding-left:0;border-left:0}}
+  /* pomysł na siebie */
+  .idea{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:60px;text-align:left;position:relative}
+  .istep{background:#fff;border-radius:24px;padding:28px 24px 30px;position:relative}
+  .istep .in{width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:26px;box-shadow:0 10px 24px -8px rgba(255,90,31,.7)}
+  .istep h3{font-size:24px;font-weight:800}
+  .istep p{color:var(--muted);font-size:15px;margin-top:8px}
+  @media(max-width:980px){.idea{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.idea{grid-template-columns:1fr}}
+  /* portrety w kole, głowa wystaje ponad */
+  .pops{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:center}
+  .pops figure{margin:0}
+  .pops img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+  .pops figcaption{margin-top:14px;font-size:14px;line-height:1.45;color:var(--g300)}
+  .pops figcaption b{display:block;color:#fff;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+  .pops figcaption em{display:block;font-style:normal;color:var(--o);font-weight:700;font-size:14px;margin-bottom:10px}
+  .pops.big{max-width:900px;margin:64px auto 0;gap:60px}
+  .pops.big figcaption{color:var(--muted);font-size:16px;max-width:380px;margin-left:auto;margin-right:auto}
+  .pops.big figcaption b{color:var(--ink);font-size:30px}
+  .pops.big img{width:82%;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+  @media(max-width:900px){.hero .pops{max-width:520px;margin:10px auto 0}}
+  @media(max-width:560px){.pops.big{grid-template-columns:1fr;gap:48px}}
+  /* panel ze zdjęciem i podpisami */
+  .panel{border-radius:28px;overflow:hidden;background:#1c1d21;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.07);text-align:left}
+  .panel img{display:block;width:100%;height:auto}
+  .panel .who{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 26px 26px;margin-top:-6px}
+  .panel .who b{display:block;color:#fff;font-size:19px;letter-spacing:-.01em}
+  .panel .who b:after{content:"";display:block;width:26px;height:3px;border-radius:3px;background:var(--o);margin:9px 0 10px}
+  .panel .who em{display:block;font-style:normal;color:var(--o);font-weight:700;font-size:13px;margin:-2px 0 8px}
+  .panel .who span{display:block;color:var(--g300);font-size:14px;line-height:1.45}
+  .panel.big{max-width:980px;margin:64px auto 0}
+  .panel.big .who{padding:0 44px 44px;gap:44px}
+  .panel.big .who b{font-size:28px}
+  .panel.big .who span{font-size:16px}
+  @media(max-width:900px){.hero .panel{max-width:560px;margin:10px auto 0}}
+  @media(max-width:560px){.panel .who,.panel.big .who{grid-template-columns:1fr;gap:18px;padding:0 22px 24px}}
+  /* dwa portrety wprost na tle strony */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+  .pair figure{position:relative;margin:0}
+  .pair img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 34%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 72% at 50% 34%,#000 55%,transparent 100%)}
+  .pair figcaption{position:relative;margin-top:-40px;padding:0 6px;font-size:14px;line-height:1.45;color:var(--g300)}
+  .pair figcaption b{display:block;color:#fff;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+  .pair figcaption b:after{content:"";display:block;width:28px;height:3px;background:var(--o);border-radius:3px;margin-top:8px}
+  @media(max-width:900px){.pair{max-width:560px;margin:10px auto 0}}
+  @media(max-width:900px){.duo{max-width:460px;width:100%;margin:0 auto}}
+  .person .txt{padding:30px 34px 36px}
+  .person h3{font-size:32px;font-weight:800}
+  .person .role{color:var(--o);font-weight:700;font-size:15px;margin-top:6px}
+  .person p{color:var(--muted);font-size:17px;margin-top:12px}
+  @media(max-width:760px){.team{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:800px;margin:56px auto 0;text-align:left}
+  details{background:var(--l100);border-radius:22px;margin-bottom:12px;overflow:hidden}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 30px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:var(--o);transition:transform .3s}
+  details[open] summary:after{transform:rotate(45deg);background:var(--o);color:#fff}
+  details p{padding:0 30px 28px;color:var(--muted);font-size:18px}
+
+  .final{background:radial-gradient(900px 500px at 50% 0%,rgba(255,90,31,.33),transparent 70%),var(--g800);color:#f5f5f7;padding:160px 0}
+  .final h2{font-size:clamp(46px,8vw,100px)}
+  .final .lead{color:var(--g300)}
+  footer{background:var(--g900);color:var(--g500);font-size:13px;padding:26px 0}
+
+  .mbar{display:none}
+  @media(max-width:700px){
+    .mbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(130%);transition:transform .35s}
+    .mbar.show{transform:none}
+    .mbar .btn{width:100%;justify-content:center}
+    section{padding:96px 0}
+  }
+
+  .js .rv{opacity:0;transform:translateY(46px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Z Boiska do Biznesu<span>.</span></a>
+    <div class="menu">
+      <a href="#dlakogo">Dla kogo</a>
+      <a href="#dostajesz">Co dostajesz</a>
+      <a href="#formy">Formy</a>
+      <a href="#program">Program</a>
+      <a href="#dlaczego">Dlaczego</a>
+      <a href="#drogi">Trzy drogi</a>
+      <a href="#pytania">Pytania</a>
+    </div>
+    <a class="btn" href="https://martin-71vjtc34.scoreapp.com/">Zrób test</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow rv">Z Boiska do Biznesu · akademia dla sportowców</span>
+      <h1 class="rv">Sport zbudował<br>Twój charakter.<br><span class="grad">Zbuduj na nim karierę.</span></h1>
+      <p class="lead rv">Nauczymy Cię sprzedaży: języka, którego potrzebujesz w każdej pracy, w handlu i we własnej firmie. Do tego AI, dzięki któremu pracujesz za cztery osoby, podstawy biznesu i ludzie, którzy otworzą Ci drzwi. Uczysz się sam, w grupie albo 1&nbsp;na&nbsp;1.</p>
+      <div class="ctas rv">
+        <a class="btn" href="https://martin-71vjtc34.scoreapp.com/">Sprawdź, czy to dla Ciebie <span class="arr">→</span></a>
+        <p class="small">Bezpłatny test, 3 minuty. Wolisz pogadać? <a class="wa" href="https://wa.me/48735046929?text=Cze%C5%9B%C4%87%20Martin%2C%20jestem%20sportowcem%20i%20chc%C4%99%20pogada%C4%87%20o%20akademii.">Napisz na WhatsAppie</a></p>
+      </div>
+      <div class="facts rv">
+        <div><b>4 formy</b><span>od darmowej roadmapy do 1&nbsp;na&nbsp;1</span></div>
+        <div><b>Online</b><span>pod Twoje treningi</span></div>
+        <div><b>Ty wybierasz</b><span>tempo i zakres</span></div>
+      </div>
+    </div>
+    <div class="pops">
+      <figure class="rv"><img src="img/martin.png" alt="Martin Vlk">
+        <figcaption><b>Martin Vlk</b>Reprezentant Słowacji, PlusLiga. Dziś prowadzi dwie firmy.</figcaption></figure>
+      <figure class="rv"><img src="img/gosia.png" alt="Gosia Vlk">
+        <figcaption><b>Gosia Vlk</b>NCAA w USA, Tauron Liga, dziś czołówka plażówki. Mama i właścicielka biura rachunkowego.</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<!-- DLA KOGO -->
+<section class="who center" id="dlakogo">
+  <div class="wrap">
+    <span class="eyebrow rv">Dla kogo to jest</span>
+    <h2 class="rv">To dla Ciebie, jeśli…</h2>
+    <div class="cards c4">
+      <div class="c rv"><div class="n">Grasz</div><h3>Myślisz o tym, co po sporcie.</h3><p>Kontuzja nie pyta o termin. Lepiej mieć plan, zanim będzie potrzebny.</p></div>
+      <div class="c rv"><div class="n">Schodzisz poziomem</div><h3>Masz więcej czasu.</h3><p>Grasz niżej, trenujesz, w weekendy mecze. Sport nie jest już jedynym priorytetem, a ten czas możesz dać na rozwój w biznesie.</p></div>
+      <div class="c rv"><div class="n">Kończysz, po kontuzji</div><h3>Wiesz, co umiesz na boisku.</h3><p>Nie wiesz jeszcze, jak to przełożyć na pracę, sprzedaż albo własną firmę.</p></div>
+      <div class="c rv"><div class="n">Już nie grasz</div><h3>Czujesz, że stać Cię na więcej.</h3><p>Pracujesz albo szukasz drogi. Masz charakter, brakuje Ci narzędzi i kontaktów.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTUZJA -->
+<section class="inj" id="kontuzja">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Kontuzja nie pyta o termin</span>
+      <h2 class="rv">Nie czekaj, aż sport<br><span class="grad">zdecyduje za Ciebie.</span></h2>
+    </div>
+    <div class="duo2">
+      <div class="ic rv">
+        <img src="img/martin.png" alt="Martin Vlk">
+        <div class="k">Martin</div>
+        <h3>Postawiłem wszystko na jedną kartę.</h3>
+        <p>Myślałem, że nic mnie nie zatrzyma. W wieku 30 lat rozwaliłem kolano tak, że nie mogłem dalej grać. Pieniądze poszły na rehabilitację. Zostałem na bruku: bez przychodu, bez planu i bez umiejętności poza boiskiem. Wszystkiego uczyłem się od zera.</p>
+      </div>
+      <div class="ic or rv">
+        <img src="img/gosia.png" alt="Gosia Vlk">
+        <div class="k">Gosia</div>
+        <h3>Gra i buduje drugą nogę.</h3>
+        <p>Plażówka na najwyższym poziomie w Polsce, wcześniej Tauron Liga i NCAA. Jednocześnie prowadzi firmę i wychowuje dwójkę dzieci. Da się to połączyć.</p>
+      </div>
+    </div>
+    <p class="lead center rv" style="margin:48px auto 0">Ty nie musisz przechodzić przez to, co ja. Nie musisz kończyć kariery, żeby zacząć.<br><b style="color:#fff">Pokażemy Ci, jak to połączyć.</b></p>
+  </div>
+</section>
+
+<!-- CO DOSTAJESZ -->
+<section class="white center" id="dostajesz">
+  <div class="wrap">
+    <span class="eyebrow rv">Co dostajesz</span>
+    <h2 class="rv">Wszystko, czego potrzebujesz<br>poza boiskiem.</h2>
+    <p class="lead rv">W środku jest sprzedaż, obok niej AI. <b>Kliknij każdą kartę</b>, a pod spodem rozwinie się, czego dokładnie się nauczysz.</p>
+    <div class="pillars pills-hint" id="pills">
+      <div class="pill on rv" data-i="0" role="button" tabindex="0"><div class="num">01</div><h3>Sprzedaż</h3><p>Najważniejsza umiejętność: w życiu, w pracy, we własnej firmie i jako handlowiec.</p><span class="plus-ic" aria-hidden="true">+</span><span class="more">Kliknij i rozwiń</span></div>
+      <div class="pill rv" data-i="1" role="button" tabindex="0"><div class="num">02</div><h3><small>x4</small>AI</h3><p>Gotowy system, dzięki któremu pracujesz za cztery osoby. Trochę jak cyborg.</p><span class="plus-ic" aria-hidden="true">+</span><span class="more">Kliknij i rozwiń</span></div>
+      <div class="pill rv" data-i="2" role="button" tabindex="0"><div class="num">03</div><h3>Świat biznesu</h3><p>Faktura, VAT, szukanie klientów, sprawdzanie pomysłu. Po kolei.</p><span class="plus-ic" aria-hidden="true">+</span><span class="more">Kliknij i rozwiń</span></div>
+      <div class="pill rv" data-i="3" role="button" tabindex="0"><div class="num">04</div><h3>Ludzie z biznesu</h3><p>Przedsiębiorcy, z którymi pracujemy, i grupa sportowców na tej samej drodze.</p><span class="plus-ic" aria-hidden="true">+</span><span class="more">Kliknij i rozwiń</span></div>
+    </div>
+    <div class="pdet rv" id="pdet"></div>
+    <p class="plus rv">Piąta rzecz to charakter. <span class="o">Ten już masz.</span></p>
+  </div>
+</section>
+
+<!-- FORMY -->
+<section class="light center" id="formy">
+  <div class="wrap">
+    <span class="eyebrow rv">Formy współpracy</span>
+    <h2 class="rv">Wybierz tempo,<br><span class="o">które Ci pasuje.</span></h2>
+    <p class="lead rv">Akademia to nie tylko jeden kurs. Nie każdy potrzebuje tego samego: możesz zacząć za darmo, uczyć się sam, iść z grupą albo pracować z nami indywidualnie. W każdej formie uczysz się tego samego: sprzedaży, AI i biznesu.</p>
+    <div class="offs">
+      <div class="off rv"><div class="n">Na start</div><h3>Roadmapa</h3><p>Krótki przewodnik: od boiska do pierwszej pracy, sprzedaży albo firmy. Pierwsze kroki, które zrobisz sam.</p><ul><li>Do pobrania</li><li>Od razu na start</li></ul><div class="pr"><b>0 zł</b><span>za darmo</span></div></div>
+      <div class="off rv"><div class="n">Sam, we własnym tempie</div><h3>Kurs online</h3><p>Ten sam program, do samodzielnego przejścia. Bez spotkań na żywo.</p><ul><li>Nagrane lekcje i ćwiczenia</li><li>Zaczynasz, kiedy chcesz</li></ul><div class="pr"><s>990 zł</s><b>600 zł</b><span>w przedsprzedaży</span></div></div>
+      <div class="off top rv"><div class="n">Główny program</div><h3>Warsztaty 6&nbsp;tygodni</h3><p>Grupa 10–15 osób, co tydzień nowa lekcja i warsztat na żywo. Ćwiczymy i rozwiązujemy Twoje problemy.</p><ul><li>Spotkania na żywo z nami</li><li>Grupa sportowców obok Ciebie</li></ul><div class="pr"><s>1700 zł</s><b>1100 zł</b><span>w przedsprzedaży, możliwe 3 raty</span></div></div>
+      <div class="off rv"><div class="n">Indywidualnie</div><h3>Praca 1&nbsp;na&nbsp;1</h3><p>Pracujemy tylko nad Tobą: Twój plan, Twoje rozmowy, Twój biznes. Dla tych, którzy chcą iść najszybciej.</p><ul><li>Plan szyty na miarę</li><li>Termin ustalamy razem</li></ul><div class="pr"><b>od 100 zł</b><span>za spotkanie do 45 minut, w pakiecie</span><table><tr><td>1 spotkanie</td><td>200 zł</td></tr><tr><td>2 spotkania</td><td>po 170 zł</td></tr><tr><td>3 spotkania</td><td>po 150 zł</td></tr><tr><td>Pakiet 6</td><td>600 zł</td></tr></table></div></div>
+    </div>
+    <p class="plus rv" style="margin-top:36px">Nie wiesz, co wybrać? <a class="wa" style="color:var(--o)" href="https://wa.me/48735046929?text=Cze%C5%9B%C4%87%20Martin%2C%20jestem%20sportowcem%20i%20chc%C4%99%20pogada%C4%87%20o%20akademii.">Napisz na WhatsAppie</a>, dobierzemy to w 15 minut.</p>
+  </div>
+</section>
+
+<!-- 6 TYGODNI -->
+<section class="gray center" id="program">
+  <div class="wrap">
+    <span class="eyebrow rv">Program</span>
+    <h2 class="rv">6 tygodni.<br>Jak okres przygotowawczy.</h2>
+    <p class="lead rv">Na tym programie opiera się cała akademia. Na warsztatach przechodzisz go z grupą i z nami na żywo, w kursie online sam, a w pracy 1&nbsp;na&nbsp;1 dopasowujemy go do Ciebie.</p>
+    <div class="how">
+      <div class="c rv"><div class="n">Co tydzień</div><h3>Nowa lekcja.</h3><p>Co tydzień odblokowuje się materiał na kolejny tydzień. Przerabiasz go, kiedy Ci pasuje.</p></div>
+      <div class="c rv"><div class="n">Raz w tygodniu</div><h3>Warsztat na żywo.</h3><p>1–2 godziny online. Omawiamy, ćwiczymy i rozwiązujemy Twoje konkretne problemy.</p></div>
+      <div class="c rv"><div class="n">Grupa</div><h3>10–15 osób.</h3><p>Idziecie razem, od pierwszej lekcji do końca. Jak drużyna na okresie przygotowawczym.</p></div>
+      <div class="c rv"><div class="n">Wolisz sam?</div><h3>Kurs online.</h3><p>Ten sam program bez spotkań na żywo. Przechodzisz go we własnym tempie.</p></div>
+    </div>
+    <p class="howend rv">Po programie umiesz sprzedawać, znasz rynek i masz gotowy system pracy z AI. <span class="o">10 lat doświadczenia biznesowego, skondensowane z punktu widzenia sportowca.</span></p>
+    <h3 class="howt rv">Tydzień po tygodniu. Kliknij i zobacz.</h3>
+    <div class="wtabs rv" id="wtabs"></div>
+    <div class="bar rv"><i id="wbar"></i></div>
+    <div class="wpanel rv" id="wpanel"></div>
+  </div>
+</section>
+
+<!-- PILOTAŻ -->
+<section class="who center" id="pilotaz" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow rv">Pierwsza edycja</span>
+    <h2 class="rv">Startujemy.<br><span class="o">Ale nie pierwszy raz.</span></h2>
+    <p class="lead rv" style="margin-top:22px">To pierwsza edycja akademii, ale nie pierwszy raz, kiedy pomagamy. Przez lata prowadzenia firm pomogliśmy dziesiątkom osób wejść w biznes, nauczyć się sprzedaży i ruszyć w swoją stronę. Dziś świetnie sobie radzą.</p>
+    <div class="cards">
+      <div class="c rv" style="background:var(--l100)"><div class="n">Grupa</div><h3>10–15 osób na warsztatach.</h3><p>Mała grupa, żeby każdy dostał uwagę i informację zwrotną. Miejsc na pracę 1&nbsp;na&nbsp;1 jest jeszcze mniej.</p></div>
+      <div class="c rv" style="background:var(--l100)"><div class="n">Termin</div><h3>Pod Wasze treningi.</h3><p>Start i godziny warsztatów ustalamy z pierwszymi osobami. Kurs online przechodzisz, kiedy chcesz.</p></div>
+      <div class="c rv" style="background:var(--l100)"><div class="n">Cena</div><h3>Przedsprzedaż dla pierwszej grupy.</h3><p>Pierwsze osoby płacą mniej: kurs online 600 zł zamiast 990 zł, warsztaty 1100 zł zamiast 1700 zł. Warsztaty możesz rozłożyć na 3 raty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO -->
+<section class="why" id="dlaczego">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Dlaczego to robię</span>
+      <h2 class="rv">Widzę lukę na rynku.<br><span class="grad">I ludzi, którzy ją wypełnią.</span></h2>
+    </div>
+    <div class="grid">
+      <div class="vid rv" id="vid" data-src="">
+        <img src="img/martin-praca.jpg" alt="Martin Vlk">
+        <span class="play"></span>
+        <div class="vcap"><b>Dlaczego to robię</b>Martin, 90 sekund</div>
+      </div>
+      <div class="tl" id="tl">
+        <div class="rail"><div class="fill" id="tlfill"></div></div>
+        <div class="st">
+          <div class="k">Koniec kariery</div>
+          <h3>Z dnia na dzień<br>bez przychodu.</h3>
+          <p>W wieku 30 lat ciężka kontuzja kolana. Nie udało mi się wrócić, kolano do dziś nie jest dobre. Postawiłem wszystko na jedną kartę. Pieniądze poszły na rehabilitację, a ja nie umiałem niczego innego. Nie wiedziałem nawet, co to faktura.</p>
+        </div>
+        <div class="st">
+          <div class="k">Pierwsza szansa</div>
+          <h3>Szansę dał mi teść,<br>Henryk.</h3>
+          <p>Nauczył mnie wszystkiego od podstaw. Miałem czas, żeby się spokojnie uczyć, i pieniądze, żeby inwestować w wiedzę. Bez niego pewnie dalej szukałbym, co ze sobą zrobić. Większość sportowców nie ma swojego Henryka.</p>
+        </div>
+        <div class="st">
+          <div class="k">10 lat nauki</div>
+          <h3>Dziesiątki tysięcy złotych<br>zainwestowane w naukę.</h3>
+          <p>Wiele lat i wiele błędów po drodze. Szkolenia ze sprzedaży i rozwoju firmy, za które zapłaciłem z własnej kieszeni.</p>
+          <div class="vs">
+            <div class="vr me"><span>Ja</span><div class="pb">10 lat, własne błędy</div></div>
+            <div class="vr you"><span>Ty</span><div class="pb">Skrót: akademia</div></div>
+          </div>
+        </div>
+        <div class="st">
+          <div class="k">Luka, którą widzę</div>
+          <h3>Firmom brakuje ludzi<br>z charakterem.</h3>
+          <p>W Polsce trudno o dobrych handlowców i pracowników. A sportowcy, których spotykam w biznesie, są inni: dyscyplina, odporność, głód wyniku. Tego nie da się nauczyć na kursie. Resztę da się. Sprzedaży uczę nie po to, żeby każdy został handlowcem. To język, którym mówi każda firma.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pics">
+      <div class="ph rv"><img src="img/martin-mecz.jpg" alt="Martin Vlk w meczu reprezentacji Słowacji" style="object-position:50% 30%"><span class="cap">Wtedy: reprezentacja Słowacji</span></div>
+      <div class="ph rv"><img src="img/martin-praca.jpg" alt="Martin Vlk dziś, przy pracy" style="object-position:50% 18%"><span class="cap">Dziś: dwie firmy</span></div>
+    </div>
+    <div class="mission rv">
+      <div class="k">Moja misja</div>
+      <p>Ja dostałem szansę, której większość sportowców nie ma.<br><span class="o">Teraz chcę ją dać Tobie.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRZEŁOŻENIE -->
+<section class="gray center" id="test">
+  <div class="wrap">
+    <span class="eyebrow rv">Twoja przewaga</span>
+    <h2 class="rv">To, co masz z boiska,<br><span class="grad">w biznesie jest warte więcej.</span></h2>
+    <div class="map rv">
+      <div class="h">Na boisku</div><div class="h ar"></div><div class="h r">W biznesie</div>
+      <div class="l">Dyscyplina</div><div class="ar">→</div><div class="r">Codzienny rytm i wyniki</div>
+      <div class="l">Walka o każdą piłkę</div><div class="ar">→</div><div class="r">Sprzedaż i negocjacje</div>
+      <div class="l">Gra zespołowa</div><div class="ar">→</div><div class="r">Praca z klientem i zespołem</div>
+      <div class="l">Słuchanie trenera</div><div class="ar">→</div><div class="r">Szybka nauka nowych narzędzi</div>
+      <div class="l">Presja meczu</div><div class="ar">→</div><div class="r">Spokój w ważnych rozmowach</div>
+    </div>
+    <p class="lead rv" style="margin-top:40px">Brakuje tylko przełożenia. Tym się zajmujemy.</p>
+    <div class="gate rv" style="margin-top:36px">
+      <a class="btn" href="https://martin-71vjtc34.scoreapp.com/">Zrób test <span class="arr">→</span></a>
+      <p class="small">3 minuty. Zobaczysz, które Twoje cechy z boiska są warte najwięcej w biznesie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRZY DROGI -->
+<section class="dark center" id="drogi">
+  <div class="wrap">
+    <span class="eyebrow rv">Po akademii</span>
+    <h2 class="rv">Trzy drogi.<br><span class="grad">Ty wybierasz.</span></h2>
+    <p class="lead rv">Każda zaczyna się od tego samego: umiesz sprzedać. Siebie na rozmowie o pracę, usługę klientowi, swój pomysł.</p>
+    <div class="paths">
+      <div class="path rv"><div class="n">01</div><h3>Praca</h3><p>Przygotujemy Cię do rekrutacji: CV, które pokazuje, kim jesteś, i trening rozmowy. Jeśli znamy firmę, która szuka kogoś takiego jak Ty, polecimy Cię.</p></div>
+      <div class="path hl rv"><div class="n">02</div><h3>Handlowiec</h3><p>Sprzedajesz drogie usługi, przez telefon i online, obok treningów. W naszych firmach co jakiś czas szukamy ludzi do sprzedaży. Absolwenci usłyszą o tym pierwsi.</p></div>
+      <div class="path rv"><div class="n">03</div><h3>Własna firma</h3><p>Masz pomysł, talent albo pasję? W akademii sprawdzisz, czy da się na tym zarobić, i zrobisz plan startu.</p></div>
+    </div>
+    <p class="honest rv">Nie obiecujemy pracy od jutra. <span>Obiecujemy umiejętności i ludzi, którzy otworzą Ci drzwi.</span></p>
+  </div>
+</section>
+
+<!-- ZESPÓŁ -->
+<section class="white center" id="zespol">
+  <div class="wrap">
+    <span class="eyebrow rv">Dlaczego z nami</span>
+    <h2 class="rv">Ludzie z tej samej szatni.</h2>
+    <p class="lead rv">Byłem dokładnie tam, gdzie Ty. Siatkówka, kontuzja i zero wiedzy o biznesie. Wszystkiego musiałem nauczyć się sam, a dziś robię to na co dzień.</p>
+    <div class="nums">
+      <div class="rv"><b>200+</b><span>spółek sprzedanych przez Martina w różnych krajach</span></div>
+      <div class="rv"><b>250+</b><span>klientów, których Martin przyprowadził do biura księgowego</span></div>
+      <div class="rv"><b>200</b><span>firm obsługuje biuro księgowe Gosi</span></div>
+      <div class="rv"><b>10 lat</b><span>w biznesie i dziesiątki tysięcy złotych w naukę</span></div>
+    </div>
+    <div class="pops big">
+      <figure class="rv"><img src="img/martin.png" alt="Martin Vlk">
+        <figcaption><b>Martin Vlk</b><em>Prowadzi akademię</em>Reprezentant Słowacji w siatkówce, grał w PlusLidze w BBTS Bielsko-Biała. Dziś prowadzi dwie firmy: Biznes-Słowacja i Polski Ekspert. Sprzedał ponad 200 spółek w różnych krajach i przyprowadził ponad 250 klientów do biura księgowego.</figcaption></figure>
+      <figure class="rv"><img src="img/gosia.png" alt="Gosia Vlk">
+        <figcaption><b>Gosia Vlk</b><em>Prowadzi zawodniczki</em>Grała w NCAA dla University of Louisville (3 mistrzostwa), w Tauron Lidze w Kaliszu, a na Słowacji była najlepszą atakującą ligi. Dziś w czołówce siatkówki plażowej w Polsce. Prowadzi biuro rachunkowe Lexus, które obsługuje 200 klientów, w tym duże spółki. Mama dwójki dzieci. Prywatnie moja żona.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PYTANIA -->
+<section class="light center" id="pytania">
+  <div class="wrap">
+    <span class="eyebrow rv">Pytania</span>
+    <h2 class="rv">Zanim zapytasz.</h2>
+    <div class="faq rv">
+      <details><summary>Czy pogodzę to z treningami?</summary><p>Tak. Wszystko jest online. Kurs przechodzisz, kiedy chcesz, warsztaty są popołudniami pod Wasze treningi, a terminy 1&nbsp;na&nbsp;1 ustalamy razem.</p></details>
+      <details><summary>Czy to tylko dla tych, którzy kończą karierę?</summary><p>Nie. Wielu z nas zaczyna budować drugą nogę jeszcze w trakcie gry. Im wcześniej, tym lepiej.</p></details>
+      <details><summary>Czy to telemarketing?</summary><p>Nie. Uczymy sprzedaży drogich usług z wysoką marżą, a nie wydzwaniania z tanimi produktami. I nie po to, żeby każdy został handlowcem: sprzedaż przyda się też w pracy i we własnej firmie.</p></details>
+      <details><summary>Czy to agencja pracy albo praca na prowizji?</summary><p>Nie. Akademia to nauka: kurs, warsztaty albo praca 1&nbsp;na&nbsp;1. Nie gwarantujemy zatrudnienia. Gdy znamy firmę, która szuka kogoś takiego jak Ty, możemy Cię polecić.</p></details>
+      <details><summary>Muszę mieć doświadczenie w biznesie?</summary><p>Nie. Zaczynamy od zera. Liczy się charakter.</p></details>
+      <details><summary>Dlaczego jest test?</summary><p>Test pokazuje Twoje mocne strony, a nam pomaga dobrać formę, która ma dla Ciebie sens.</p></details>
+      <details><summary>Którą formę wybrać?</summary><p>Zacznij od darmowej roadmapy. Jeśli chcesz uczyć się sam i taniej, weź kurs online. Jeśli potrzebujesz grupy i informacji zwrotnej, wybierz warsztaty. Jeśli chcesz iść najszybciej, pracuj z nami 1&nbsp;na&nbsp;1. Nie wiesz? Napisz na WhatsAppie, dobierzemy to razem.</p></details>
+      <details><summary>Tylko dla siatkarzy?</summary><p>Zaczynamy od siatkówki, bo ją znamy. Zapraszamy każdego, kto uprawia sport wyczynowo.</p></details>
+      <details><summary>Mam własny pomysł. Pomożecie?</summary><p>Tak. W akademii sprawdzisz, czy da się na nim zarobić, i zrobisz plan startu.</p></details>
+      <details><summary>Ile to kosztuje?</summary><p>Roadmapa, test i rozmowa są bezpłatne i do niczego nie zobowiązują. W przedsprzedaży dla pierwszej grupy kurs online kosztuje 600 zł (potem 990 zł), a warsztaty 6 tygodni 1100 zł (potem 1700 zł), z możliwością 3 rat. Praca 1&nbsp;na&nbsp;1 (spotkanie do 45 minut): jedno spotkanie 200 zł, dwa po 170 zł, trzy po 150 zł, pakiet 6 spotkań 600 zł.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAŁ -->
+<section class="final center">
+  <div class="wrap">
+    <h2 class="rv">Twój piąty set<br><span class="grad">zaczyna się teraz.</span></h2>
+    <p class="lead rv" style="margin-top:24px">3 minuty. Zobaczysz, które Twoje cechy z boiska są warte najwięcej.</p>
+    <div class="rv btns" style="margin-top:40px"><a class="btn" href="https://martin-71vjtc34.scoreapp.com/">Sprawdź się <span class="arr">→</span></a><a class="btn ghost" href="https://wa.me/48735046929?text=Cze%C5%9B%C4%87%20Martin%2C%20jestem%20sportowcem%20i%20chc%C4%99%20pogada%C4%87%20o%20akademii.">Napisz na WhatsAppie</a></div>
+    <p class="small rv">WhatsApp: piszesz do Martina. 15 minut o tym, kim jesteś, co chcesz robić po sporcie i która forma ma dla Ciebie sens. Bez sprzedawania na siłę.</p>
+    <div class="share rv">
+      <p>Znasz kogoś z szatni, kto zastanawia się, co dalej?</p>
+      <a class="btn ghost" href="https://wa.me/?text=Zobacz%20to%3A%20akademia%20dla%20sportowc%C3%B3w%2C%20kt%C3%B3rzy%20my%C5%9Bl%C4%85%20o%20tym%2C%20co%20po%20sporcie.%20Test%203%20minuty%20pokazuje%2C%20kt%C3%B3re%20cechy%20z%20boiska%20s%C4%85%20warte%20najwi%C4%99cej%20w%20biznesie.%20https%3A//zboiskadobiznesu.pl">Wyślij mu ten link</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Z Boiska do Biznesu · Martin i Gosia Vlk</div></footer>
+
+<div class="mbar" id="mbar"><a class="btn" href="https://martin-71vjtc34.scoreapp.com/">Sprawdź, czy to dla Ciebie →</a></div>
+
+<script>
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+
+  const lio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {rootMargin:'0px 0px -35% 0px'});
+  document.querySelectorAll('.q .ln').forEach(l => lio.observe(l));
+
+  const tl = document.getElementById('tl'), tlfill = document.getElementById('tlfill');
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {rootMargin:'0px 0px -40% 0px'});
+  document.querySelectorAll('.st').forEach(x => sio.observe(x));
+  function tlp(){ const r = tl.getBoundingClientRect(), v = innerHeight * .6; tlfill.style.height = Math.max(0, Math.min(100, (v - r.top) / r.height * 100)) + '%'; }
+  addEventListener('scroll', tlp, {passive:true}); tlp();
+  const vid = document.getElementById('vid');
+  vid.addEventListener('click', () => { const src = vid.dataset.src; if (!src || vid.classList.contains('on')) return; const v = document.createElement('video'); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; vid.appendChild(v); vid.classList.add('on'); });
+
+  const P = [
+    ['01 · Sprzedaż','Najważniejsza umiejętność w każdym obszarze.','Sprzedajesz codziennie, nawet jeśli tak tego nie nazywasz. Na rozmowie o pracę sprzedajesz siebie. We własnej firmie sprzedajesz produkt i pomysł. Możesz też sprzedawać dla kogoś: na rynku bardzo brakuje dobrych sprzedawców z charakterem sportowca, umiejętnościami i AI w ręku.',
+     ['W życiu: przekonać, negocjować, dogadać się','W pracy: sprzedać siebie na rozmowie i w firmie','We własnej firmie: sprzedać produkt, usługę i pomysł','Jako handlowiec: drogie usługi z wysoką marżą','Rozmowa krok po kroku, od pierwszego kontaktu do decyzji','Obiekcje: „za drogo”, „muszę się zastanowić”'],
+     'Ćwiczymy jak zagrywkę: <span>do skutku, z nagraniem i informacją zwrotną.</span>'],
+    ['02 · AI x4','Pracujesz za cztery osoby.','Nie musisz znać się na technologii. Dostajesz gotowy system: AI robi przygotowanie i papierologię, a Ty masz czas na to, co najważniejsze, czyli rozmowę z człowiekiem. Czujesz się trochę jak cyborg.',
+     ['Research klienta i firmy przed rozmową','Oferty i wiadomości gotowe do wysłania','Kalendarz i przypomnienia pod kontrolą','Notatki i podsumowania rozmów, które piszą się same','Przygotowanie do każdej rozmowy','Gotowy system, nie ogólny kurs'],
+     'Tak pracuję na co dzień w dwóch firmach. <span>Dostajesz to samo, gotowe do pracy.</span>'],
+    ['03 · Świat biznesu','Wejście do biznesu, krok po kroku.','Wszystko, czego potrzebujesz, żeby wejść do biznesu: jako pracownik, handlowiec albo z własną firmą. Po kolei i po ludzku.',
+     ['Co to faktura, jak działa VAT, PIT i ZUS','Umowa o pracę, B2B, zlecenie: co wybrać','Jak wyszukiwać klientów','Jak sprawdzić, czy pomysł ma rynek, zanim wydasz pieniądze','CV i rozmowa o pracę','Jak firma zarabia: marża, koszty, gotówka'],
+     'Po 6 tygodniach <span>czujesz się pewnie tam, gdzie wcześniej było obco.</span>'],
+    ['04 · Ludzie z biznesu','Drzwi, które ktoś musi otworzyć.','Pracujemy z firmami, które potrzebują dobrych sprzedawców i pracowników. W biznesie dużo zależy od tego, kogo znasz.',
+     ['Spotkania z przedsiębiorcami, z którymi pracujemy','Pytania o to, jak naprawdę wygląda ich praca','Polecenie, gdy ktoś szuka ludzi takich jak Ty','Grupa sportowców, którzy idą tą samą drogą'],
+     'Nie jesteśmy agencją pracy. <span>Otwieramy drzwi, przechodzisz przez nie Ty.</span>']
+  ];
+  const pills = document.querySelectorAll('#pills .pill'), pdet = document.getElementById('pdet');
+  function pshow(i, scroll){
+    pills.forEach(x => { x.classList.toggle('on', +x.dataset.i === i); x.querySelector('.more').textContent = +x.dataset.i === i ? 'Opis poniżej' : 'Kliknij i rozwiń'; });
+    const d = P[i];
+    pdet.innerHTML = '<div class="k">'+d[0]+'</div><h3>'+d[1]+'</h3><p class="ld">'+d[2]+'</p><ul>'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="ft">'+d[4]+'</p>';
+    pdet.classList.remove('sw'); void pdet.offsetWidth; pdet.classList.add('sw');
+    if (scroll && innerWidth < 900) pdet.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  pills.forEach(x => { x.addEventListener('click', () => { pshow(+x.dataset.i, true); document.getElementById('pills').classList.remove('pills-hint'); }); x.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pshow(+x.dataset.i, true); } }); });
+  pshow(0, false);
+
+  const nav = document.getElementById('nav'), mbar = document.getElementById('mbar');
+  addEventListener('scroll', () => { nav.classList.toggle('solid', scrollY > 40); mbar.classList.toggle('show', scrollY > innerHeight * .8); }, {passive:true});
+
+  const W = [
+    ['Tydzień 1','Twoje mocne strony',['Odkrywamy, w czym jesteś naprawdę dobry','Co ze sportu daje Ci przewagę','Cel na 6 tygodni'],'Wiesz, na czym budujesz.'],
+    ['Tydzień 2','Podstawy biznesu',['Faktura, VAT, PIT, umowy: prosto i bez stresu','Słowa i zachowania, które musisz znać w biznesie','Jak firma zarabia pieniądze'],'Czujesz się pewnie tam, gdzie wcześniej było obco.'],
+    ['Tydzień 3','Skąd brać klientów',['Skąd biorą się klienci: polecenia, kontakty, reklamy, networking','Strategie dotarcia do klienta','Jak robić więcej mniejszym kosztem'],'Wiesz, gdzie są Twoi klienci i jak do nich dotrzeć.'],
+    ['Tydzień 4','Rozmowa z klientem',['Jak wygląda dobra rozmowa sprzedażowa, krok po kroku','Cechy dobrego sprzedawcy','Sprzedaż drogich usług z wysoką marżą'],'Wiesz, jak prowadzić rozmowę, która kończy się decyzją.'],
+    ['Tydzień 5','Trening rozmów',['Ćwiczymy rozmowy jak zagrywkę: do skutku','Obiekcje: „za drogo”, „muszę się zastanowić”','Nagrania i informacja zwrotna od trenera'],'„Nie” przestaje Cię zatrzymywać.'],
+    ['Tydzień 6','Twój system i AI',['Projektujemy Twój system sprzedaży','Wdrażamy AI: przygotowanie, notatki, wiadomości, oferty','Plan na start: praca, sprzedaż albo własny pomysł'],'Wychodzisz z systemem, w którym Ty i AI pracujecie za cztery osoby.']
+  ];
+  const tabs = document.getElementById('wtabs'), panel = document.getElementById('wpanel'), bar = document.getElementById('wbar');
+  function show(i){
+    [...tabs.children].forEach((t,j) => t.classList.toggle('on', i === j));
+    bar.style.width = ((i+1)/6*100) + '%';
+    const w = W[i];
+    panel.innerHTML = `<div class="wn">${w[0]}</div><h3>${w[1]}</h3><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="out"><span>Efekt:</span> ${w[3]}</div>`;
+  }
+  W.forEach((w,i) => { const b = document.createElement('button'); b.className = 'wtab'; b.textContent = 'Tydzień ' + (i+1); b.onclick = () => show(i); tabs.appendChild(b); });
+  show(0);
+</script>
+</body>
+</html>
